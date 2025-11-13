@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+         var nobe = parseInt(Math.random() * 100);
+         var attempt = 5;
+        function guess(){
+       
+        let user = parseInt(document.getElementById("n1").value);
+
+        if(nobe == user)
+        {
+            alert("YOUR GUESS IS CORRECT MY FREIND !! \n HAVE A NICE DAY :)");
+        }
+        else{
+            attempt--;
+           if(nobe > user)
+           {
+            alert("YOUR GUESS IS LESSER THAN THE ACTUAL :( \n LIFELINE"+attempt);
+           }
+           else
+           {
+             alert("YOUR GUESS IS GREATER THAN THE ACTUAL :( \n LIFELINE: "+attempt);
+           }
+           
+            }
+            document.getElementById("attempt").textContent = attempt;
+        if(attempt == 0)
+        {
+            alert("HA HA HA !!! :)");
+            window.location.assign("GAME OVER.html");
+        }
+        
+        }
+        
+    </script>
+    <style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #28243b, #9d90df);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h3 {
+        font-size: 2em;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffedbc;
+        text-shadow: 0 0 10px rgba(255,255,255,0.4);
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        padding: 10px 15px;
+        font-size: 1em;
+        border-radius: 8px;
+        border: 2px solid #fff;
+        outline: none;
+        text-align: center;
+        background-color: rgba(255,255,255,0.1);
+        color: #fff;
+        transition: all 0.3s ease;
+        width: 180px;
+    }
+
+    input[type="text"]:focus {
+        border-color: #00ffe1;
+        background-color: rgba(0, 0, 0, 0.3);
+        box-shadow: 0 0 15px #00ffe1;
+    }
+
+    #attempt {
+        font-weight: bold;
+        color: #00ffe1;
+        text-shadow: 0 0 8px #00ffe1;
+    }
+
+    input[type="button"] {
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1em;
+        cursor: pointer;
+        margin-top: 15px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="button"]:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #00c6ff;
+    }
+
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 10px #00ffe1; }
+        50% { box-shadow: 0 0 25px #00ffe1; }
+        100% { box-shadow: 0 0 10px #00ffe1; }
+    }
+</style>
+
+</head>
+<body>
+    <h3>LET'S GUESS THE NUMBER !!</h3>
+    <input type="text" id="n1">
+    <br><br>
+    Attempts remaining: <span id="attempt">5</span>
+    <br><br>
+    <input type="button" onclick="guess()" value="Check it!!">
+</body>
+</html>
